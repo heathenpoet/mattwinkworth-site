@@ -196,8 +196,8 @@
     color:var(--red);
   }
   .section.press{padding-top:2.25rem; padding-bottom:2.25rem;}
-  .section.listen{padding-top:2.25rem; padding-bottom:4rem;}
-  .section.work{padding-bottom:2.5rem;}
+  .section.listen{padding-top:3.5rem; padding-bottom:4rem;}
+  .section.work{padding-top:3.5rem; padding-bottom:4rem;}
   .section.scores{padding-top:2.25rem;}
   .section.scores h2{margin-bottom:2.5rem;}
   .rule-dark{border:0; border-top:1px solid rgba(247,244,238,0.25); margin:0 0 2.25rem;}
@@ -205,8 +205,7 @@
   .rule-light{border:0; border-top:1px solid rgba(11,11,12,0.25); margin:2.25rem 0 0;}
   .award-badge{
     margin-top:3rem;
-    padding-top:3rem;
-    border-top:1px solid rgba(247,244,238,0.2);
+    padding-top:0;
     text-align:center;
   }
   .award-badge .big{
@@ -515,29 +514,6 @@
       <div class="big">UK Theatre Award</div>
       <p>Best Musical Production, 2018 &ndash; The Assassination of Katie Hopkins</p>
     </div>
-    <hr class="rule-dark after">
-  </div>
-</section>
-
-<!-- ============ LISTEN ============ -->
-<section class="section listen" id="listen">
-  <div class="section-inner">
-    <h2>Music.</h2>
-    <div class="sc-player" id="sc-player">
-      <div class="sc-now">
-        <img class="sc-art" id="sc-art" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
-        <div class="sc-title" id="sc-title">Loading&hellip;</div>
-        <div class="sc-sub" id="sc-sub">Matt Winkworth</div>
-        <div class="sc-controls">
-          <button class="sc-btn" id="sc-play" aria-label="Play"><svg viewBox="0 0 24 24" id="sc-ico"><path d="M8 5v14l11-7z"/></svg></button>
-          <div class="sc-bar" id="sc-bar" role="slider" aria-label="Seek"><i id="sc-fill"></i></div>
-          <div class="sc-time" id="sc-time">0:00</div>
-        </div>
-      </div>
-      <ol class="sc-list" id="sc-list"></ol>
-    </div>
-    <p class="sc-credit">Streaming from <a href="https://soundcloud.com/matt-winkworth" target="_blank" rel="noopener">SoundCloud</a></p>
-    <iframe class="sc-engine" id="sc-engine" title="SoundCloud audio" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
   </div>
 </section>
 
@@ -573,7 +549,28 @@
       </div>
     </div>
     <p class="photo-credit">Photos: <a href="https://csillahphotography.com" target="_blank" rel="noopener">Csilla Horvath</a> (Cinderella, Robin Hood) &middot; Gabriel Michael (Sole)</p>
-    <hr class="rule-light">
+  </div>
+</section>
+
+<!-- ============ LISTEN ============ -->
+<section class="section listen" id="listen">
+  <div class="section-inner">
+    <h2>Music.</h2>
+    <div class="sc-player" id="sc-player">
+      <div class="sc-now">
+        <img class="sc-art" id="sc-art" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <div class="sc-title" id="sc-title">Loading&hellip;</div>
+        <div class="sc-sub" id="sc-sub">Matt Winkworth</div>
+        <div class="sc-controls">
+          <button class="sc-btn" id="sc-play" aria-label="Play"><svg viewBox="0 0 24 24" id="sc-ico"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="sc-bar" id="sc-bar" role="slider" aria-label="Seek"><i id="sc-fill"></i></div>
+          <div class="sc-time" id="sc-time">0:00</div>
+        </div>
+      </div>
+      <ol class="sc-list" id="sc-list"></ol>
+    </div>
+    <p class="sc-credit">Streaming from <a href="https://soundcloud.com/matt-winkworth" target="_blank" rel="noopener">SoundCloud</a></p>
+    <iframe class="sc-engine" id="sc-engine" title="SoundCloud audio" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
   </div>
 </section>
 
