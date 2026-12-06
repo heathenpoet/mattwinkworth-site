@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Publishing &amp; Arranging – Matt Winkworth</title>
+<meta name="description" content="Matt Winkworth offers arranging, orchestration and music engraving for theatre, ensembles and publishers, with a background in publishing and score preparation in Dorico and Sibelius.">
+<link rel="canonical" href="https://mattwinkworth.co.uk/publishing.html">
+
+<meta property="og:title" content="Publishing & Arranging – Matt Winkworth">
+<meta property="og:description" content="Arranging, orchestration and music engraving for theatre, ensembles and publishers.">
+<meta property="og:image" content="https://mattwinkworth.co.uk/assets/img/score-ifshoefits.jpg">
+<meta property="og:url" content="https://mattwinkworth.co.uk/publishing.html">
+<meta property="og:site_name" content="Matt Winkworth">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Publishing & Arranging – Matt Winkworth">
+<meta name="twitter:description" content="Arranging, orchestration and music engraving for theatre, ensembles and publishers.">
+<meta name="twitter:image" content="https://mattwinkworth.co.uk/assets/img/score-ifshoefits.jpg">
+
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0c">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0b0b0c;
+    --paper:#F7F4EE;
+    --red:#D7372B;
+    --grey:#8c8c88;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  img{max-width:100%; height:auto; display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--red); color:var(--paper);}
+
+  h1,h2,h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    line-height:0.95;
+    letter-spacing:0.01em;
+  }
+
+  .section{padding:5rem 1.5rem;}
+  .section-inner{max-width:1200px; margin:0 auto;}
+
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.8rem;
+    color:var(--red);
+    margin-bottom:1rem;
+  }
+
+  .btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--paper);
+    text-decoration:none;
+    padding:1rem 2rem;
+    font-weight:800;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-size:0.9rem;
+    border:2px solid var(--red);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover{background:transparent; color:var(--red);}
+
+  /* ---------- Nav ---------- */
+  .sitenav{
+    position:sticky; top:0; z-index:100;
+    background:var(--ink);
+    padding:0.9rem 1.5rem;
+  }
+  .sitenav-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; flex-wrap:wrap;
+  }
+  .nav-logo{height:34px; width:auto; filter:invert(1);}
+  .nav-links{display:flex; gap:2rem; align-items:center; flex-wrap:wrap;}
+  .nav-links a{
+    color:var(--paper);
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-bottom:2px solid transparent;
+    padding-bottom:3px;
+  }
+  .nav-links a:hover{border-bottom-color:var(--red);}
+  .nav-links a.current{border-bottom-color:var(--red);}
+  .nav-links a.nav-cta{
+    background:var(--red);
+    border:2px solid var(--red);
+    border-bottom:2px solid var(--red);
+    color:var(--paper);
+    padding:0.5rem 1.1rem;
+  }
+  .nav-links a.nav-cta:hover{background:transparent; border-color:var(--red); color:var(--red);}
+
+
+  /* ---------- Page header ---------- */
+  .page-header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:6rem 1.5rem 4rem;
+  }
+  .page-header .inner{max-width:1200px; margin:0 auto;}
+  .page-header h1{font-size:clamp(2.6rem,7vw,5rem); color:var(--paper);}
+  .page-header .sub{font-size:1.15rem; max-width:640px; margin-top:1.25rem; opacity:0.9;}
+
+  /* ---------- Facts list ---------- */
+  .facts h2{font-size:clamp(2.2rem,5vw,3.2rem); margin-bottom:0.5rem;}
+  .facts .sub{color:var(--grey); margin-bottom:2.5rem; max-width:620px;}
+  .facts-list{list-style:none; display:grid; gap:1.25rem;}
+  .facts-list li{
+    display:flex; gap:1rem; align-items:baseline;
+    font-size:1.1rem;
+    padding-bottom:1.25rem;
+    border-bottom:1px solid rgba(11,11,12,0.12);
+  }
+  .facts-list li::before{
+    content:"–";
+    color:var(--red);
+    font-weight:800;
+    flex-shrink:0;
+  }
+
+  /* ---------- Score samples ---------- */
+  .scores{background:var(--ink); color:var(--paper);}
+  .scores h2{font-size:clamp(2.2rem,5vw,3.2rem); margin-bottom:0.5rem; color:var(--paper);}
+  .scores .sub{opacity:0.75; margin-bottom:2.5rem; max-width:620px;}
+  .resource-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.5rem;
+  }
+  .resource-card{
+    border:2px solid rgba(247,244,238,0.25);
+    background:#fff;
+    overflow:hidden;
+  }
+  .resource-card img{
+    width:100%;
+    height:280px;
+    object-fit:contain;
+    object-position:center;
+    background:#eeeae0;
+    border-bottom:2px solid var(--ink);
+    cursor:zoom-in;
+    transition:opacity 0.2s ease;
+  }
+  .resource-card img:hover{opacity:0.82;}
+  .resource-caption{
+    padding:1rem 1.1rem 1.25rem;
+    font-size:0.92rem;
+    color:var(--ink);
+  }
+  .resource-caption strong{display:block; margin-bottom:0.2rem; font-size:1rem;}
+
+  /* ---------- Lightbox ---------- */
+  .lightbox{
+    display:none;
+    position:fixed; inset:0;
+    background:rgba(11,11,12,0.94);
+    z-index:1000;
+    align-items:center; justify-content:center;
+    padding:3rem 1.5rem;
+    cursor:zoom-out;
+  }
+  .lightbox.active{display:flex;}
+  .lightbox img{
+    max-width:100%;
+    max-height:100%;
+    width:auto; height:auto;
+    box-shadow:0 10px 50px rgba(0,0,0,0.6);
+    cursor:default;
+  }
+  .lightbox-close{
+    position:absolute;
+    top:1.25rem; right:1.5rem;
+    background:none;
+    border:none;
+    color:var(--paper);
+    font-size:2.5rem;
+    line-height:1;
+    cursor:pointer;
+    font-family:'Inter', sans-serif;
+    padding:0.5rem;
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{text-align:center;}
+  .cta-band h2{font-size:clamp(2rem,5vw,3rem); margin-bottom:1rem;}
+  .cta-band p{max-width:560px; margin:0 auto 2rem; color:var(--grey);}
+
+  /* ---------- Contact ---------- */
+  .contact h2{font-size:clamp(2.4rem,6vw,4rem); margin-bottom:0.75rem;}
+  .contact .sub{color:var(--grey); margin-bottom:2.5rem; max-width:560px;}
+  form label{display:block; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.4rem;}
+  form .field{margin-bottom:1.25rem;}
+  form input, form textarea{
+    width:100%;
+    padding:0.85rem;
+    border:2px solid var(--ink);
+    background:transparent;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    max-width:620px;
+  }
+  form textarea{resize:vertical; min-height:120px;}
+
+  /* ---------- Footer ---------- */
+  .footer-mini{
+    background:var(--ink);
+    color:rgba(247,244,238,0.55);
+    text-align:center;
+    padding:2rem 1.5rem;
+    font-size:0.8rem;
+    border-top:1px solid rgba(247,244,238,0.1);
+  }
+  .footer-mini a{color:rgba(247,244,238,0.8); text-decoration:underline;}
+
+  @media (max-width:1100px){
+    .resource-grid{grid-template-columns:repeat(2, 1fr);}
+  }
+  @media (max-width:600px){
+    .facts-list li{font-size:1rem;}
+    .resource-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html"><img class="nav-logo" src="assets/img/logo.png" alt="Matt Winkworth"></a>
+    <div class="nav-links">
+      <a href="index.html">For Theatres</a>
+      <a href="publishing.html" class="current">Publishing &amp; Arranging</a>
+      <a href="teaching.html">Teaching &amp; Community</a>
+      <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener">Wyrd Voices &#8599;</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PAGE HEADER ============ -->
+<header class="page-header">
+  <div class="inner">
+    <div class="eyebrow">Publishing &amp; Arranging</div>
+    <h1>Scores, Arranged &amp; Engraved.</h1>
+    <p class="sub">Arranging, orchestration and music engraving for theatre, ensembles and publishers &ndash; drawing on a background in publishing and fluent score preparation in Dorico and Sibelius.</p>
+  </div>
+</header>
+
+<!-- ============ WHAT I OFFER ============ -->
+<section class="section facts">
+  <div class="section-inner">
+    <div class="eyebrow">What I Offer</div>
+    <h2>Score work, done properly.</h2>
+    <p class="sub">Clean, performance-ready scores &ndash; whether that&rsquo;s a new arrangement or preparing someone else&rsquo;s.</p>
+    <ul class="facts-list">
+      <li>Arranging and orchestration for musical theatre, choral and small ensemble settings.</li>
+      <li>Full score preparation and music engraving in Dorico and Sibelius, to a professional, performance-ready standard.</li>
+      <li>Vocal and piano reductions, part extraction and score formatting for rehearsal or publication.</li>
+      <li>A background in publishing, with a careful eye for layout, legibility and consistency across a score.</li>
+      <li>Experience preparing scores under production schedules, used to working to a deadline.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ SCORE SAMPLES ============ -->
+<section class="section scores">
+  <div class="section-inner">
+    <div class="eyebrow">On The Page</div>
+    <h2>Score samples.</h2>
+    <p class="sub">A look at the arranging and engraving behind the stage &ndash; musical theatre and choral writing alike.</p>
+    <div class="resource-grid">
+      <div class="resource-card">
+        <img src="assets/img/score-ifshoefits.jpg" data-full="assets/img/score-ifshoefits-full.jpg" alt="Full score excerpt from If The Shoe Fits, Cinderella" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>If The Shoe Fits</strong><br>Cinderella</p>
+      </div>
+      <div class="resource-card">
+        <img src="assets/img/score-wherethetimego.jpg" data-full="assets/img/score-wherethetimego-full.jpg" alt="Full score excerpt from Where Does The Time Go?, The Last Noel" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>Where Does The Time Go?</strong><br>The Last Noel</p>
+      </div>
+      <div class="resource-card">
+        <img src="assets/img/score-witchinghour.jpg" data-full="assets/img/score-witchinghour-full.jpg" alt="Full score excerpt from The Witching Hour, The Last Noel" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The Witching Hour</strong><br>The Last Noel</p>
+      </div>
+      <div class="resource-card">
+        <img src="assets/img/score-inthebleak.jpg" data-full="assets/img/score-inthebleak-full.jpg" alt="Full score excerpt from In The Bleak, The Last Noel" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>In The Bleak</strong><br>The Last Noel</p>
+      </div>
+      <div class="resource-card">
+        <img src="assets/img/score-newbroom.jpg" data-full="assets/img/score-newbroom-full.jpg" alt="Full score excerpt from The New Broom, Robin Hood" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The New Broom</strong><br>Robin Hood</p>
+      </div>
+      <div class="resource-card">
+        <img src="assets/img/score-norose.jpg" data-full="assets/img/score-norose-full.jpg" alt="Choral arrangement of There Is No Rose Of Such Virtue" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>There Is No Rose Of Such Virtue</strong><br>Choral arrangement</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-band">
+  <div class="section-inner">
+    <h2>Have a score that needs work?</h2>
+    <p>Arranging, orchestration, engraving or tidying up a messy score &ndash; get in touch and let&rsquo;s talk about it.</p>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Let&rsquo;s talk scores.</h2>
+    <p class="sub">Tell me a bit about the project and I&rsquo;ll get back to you.</p>
+    <form name="publishing-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="publishing-contact">
+      <p class="hidden" style="position:absolute; left:-5000px;"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="org">Organisation / Publisher</label>
+        <input type="text" id="org" name="org">
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+</section>
+
+<div class="footer-mini">
+  <p>&copy; <span id="year"></span> Matt Winkworth</p>
+</div>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()" aria-label="Close">&times;</button>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+function openLightbox(el){
+  var lb = document.getElementById('lightbox');
+  var img = document.getElementById('lightbox-img');
+  img.src = el.getAttribute('data-full') || el.src;
+  img.alt = el.alt;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeLightbox();
+});
+</script>
+</body>
+</html>

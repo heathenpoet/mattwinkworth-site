@@ -1,0 +1,7 @@
+# Old Squarespace links (social bios, flyers, emails) -> new Wyrd Voices site
+/wyrd            https://wyrdvoices.co.uk/       301
+/wyrd/*          https://wyrdvoices.co.uk/       301
+/wyrdvoices      https://wyrdvoices.co.uk/       301
+/wyrdvoices/*    https://wyrdvoices.co.uk/       301
+/wyrdwelcome     https://wyrdvoices.co.uk/welcome.html  301
+/wyrdwelcome/*   https://wyrdvoices.co.uk/welcome.html  301

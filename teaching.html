@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching &amp; Community – Matt Winkworth</title>
+<meta name="description" content="Matt Winkworth offers one-to-one piano and music theory lessons in Northampton, and leads inclusive community music projects including Wyrd Voices.">
+<link rel="canonical" href="https://mattwinkworth.co.uk/teaching.html">
+
+<meta property="og:title" content="Teaching & Community – Matt Winkworth">
+<meta property="og:description" content="Piano and theory lessons, plus inclusive community music projects in Northampton.">
+<meta property="og:image" content="https://mattwinkworth.co.uk/assets/img/wyrd-rehearsal.jpg">
+<meta property="og:url" content="https://mattwinkworth.co.uk/teaching.html">
+<meta property="og:site_name" content="Matt Winkworth">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Teaching & Community – Matt Winkworth">
+<meta name="twitter:description" content="Piano and theory lessons, plus inclusive community music projects in Northampton.">
+<meta name="twitter:image" content="https://mattwinkworth.co.uk/assets/img/wyrd-rehearsal.jpg">
+
+<link rel="icon" href="assets/img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/img/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0c">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --ink:#0b0b0c;
+    --paper:#F7F4EE;
+    --red:#D7372B;
+    --grey:#8c8c88;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  img{max-width:100%; height:auto; display:block;}
+  a{color:inherit;}
+  ::selection{background:var(--red); color:var(--paper);}
+
+  h1,h2,h3{
+    font-family:'Anton', sans-serif;
+    font-weight:400;
+    text-transform:uppercase;
+    line-height:0.95;
+    letter-spacing:0.01em;
+  }
+
+  .section{padding:5rem 1.5rem;}
+  .section-inner{max-width:1200px; margin:0 auto;}
+
+  .eyebrow{
+    font-family:'Inter', sans-serif;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    font-size:0.8rem;
+    color:var(--red);
+    margin-bottom:1rem;
+  }
+
+  .btn{
+    display:inline-block;
+    background:var(--red);
+    color:var(--paper);
+    text-decoration:none;
+    padding:1rem 2rem;
+    font-weight:800;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    font-size:0.9rem;
+    border:2px solid var(--red);
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .btn:hover{background:transparent; color:var(--red);}
+
+  /* ---------- Nav ---------- */
+  .sitenav{
+    position:sticky; top:0; z-index:100;
+    background:var(--ink);
+    padding:0.9rem 1.5rem;
+  }
+  .sitenav-inner{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:1rem; flex-wrap:wrap;
+  }
+  .nav-logo{height:34px; width:auto; filter:invert(1);}
+  .nav-links{display:flex; gap:2rem; align-items:center; flex-wrap:wrap;}
+  .nav-links a{
+    color:var(--paper);
+    text-decoration:none;
+    font-size:0.85rem;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-bottom:2px solid transparent;
+    padding-bottom:3px;
+  }
+  .nav-links a:hover{border-bottom-color:var(--red);}
+  .nav-links a.current{border-bottom-color:var(--red);}
+  .nav-links a.nav-cta{
+    background:var(--red);
+    border:2px solid var(--red);
+    border-bottom:2px solid var(--red);
+    color:var(--paper);
+    padding:0.5rem 1.1rem;
+  }
+  .nav-links a.nav-cta:hover{background:transparent; border-color:var(--red); color:var(--red);}
+
+
+  /* ---------- Page header ---------- */
+  .page-header{
+    background:var(--ink);
+    color:var(--paper);
+    padding:6rem 1.5rem 4rem;
+  }
+  .page-header .inner{max-width:1200px; margin:0 auto;}
+  .page-header h1{font-size:clamp(2.6rem,7vw,5rem); color:var(--paper);}
+  .page-header .sub{font-size:1.15rem; max-width:640px; margin-top:1.25rem; opacity:0.9;}
+
+  /* ---------- Section intro (used for each strand) ---------- */
+  .strand-intro h2{font-size:clamp(2.2rem,5vw,3.2rem); margin-bottom:0.5rem;}
+  .strand-intro .sub{color:var(--grey); margin-bottom:2.5rem; max-width:640px;}
+  .strand-intro.on-dark h2{color:var(--paper);}
+  .strand-intro.on-dark .sub{color:var(--paper); opacity:0.75;}
+
+  /* ---------- Facts list ---------- */
+  .facts-list{list-style:none; display:grid; gap:1.25rem; margin-top:2rem;}
+  .facts-list li{
+    display:flex; gap:1rem; align-items:baseline;
+    font-size:1.1rem;
+    padding-bottom:1.25rem;
+    border-bottom:1px solid rgba(11,11,12,0.12);
+  }
+  .facts-list li::before{
+    content:"–";
+    color:var(--red);
+    font-weight:800;
+    flex-shrink:0;
+  }
+  .on-dark .facts-list li{border-bottom-color:rgba(247,244,238,0.18);}
+
+  /* ---------- Lesson types ---------- */
+  .type-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:1.5rem;
+    margin-top:2rem;
+  }
+  .type-card{
+    border:2px solid rgba(11,11,12,0.15);
+    padding:2rem;
+  }
+  .type-card h3{font-size:1.5rem; margin-bottom:0.9rem;}
+  .type-card p{font-size:1rem; color:var(--grey);}
+
+  /* ---------- Wyrd Voices feature ---------- */
+  .wyrd{background:var(--ink); color:var(--paper);}
+  .wyrd-grid{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:3rem;
+    align-items:center;
+  }
+  .wyrd img{border-radius:2px;}
+  .wyrd h2{font-size:clamp(2rem,5vw,3rem); color:var(--paper); margin-bottom:1rem;}
+  .wyrd p{font-size:1.05rem; margin-bottom:1.25rem; max-width:520px;}
+  .wyrd a.btn{margin-top:0.5rem;}
+
+  /* ---------- Divider ---------- */
+  .strand-divider{
+    max-width:1200px;
+    margin:0 auto;
+    padding:0 1.5rem;
+  }
+  .strand-divider hr{
+    border:none;
+    border-top:1px solid rgba(11,11,12,0.15);
+  }
+
+  /* ---------- CTA band ---------- */
+  .cta-band{background:var(--ink); color:var(--paper); text-align:center;}
+  .cta-band h2{font-size:clamp(2rem,5vw,3rem); color:var(--paper); margin-bottom:1rem;}
+  .cta-band p{max-width:560px; margin:0 auto 2rem; opacity:0.85;}
+
+  /* ---------- Contact ---------- */
+  .contact h2{font-size:clamp(2.4rem,6vw,4rem); margin-bottom:0.75rem;}
+  .contact .sub{color:var(--grey); margin-bottom:2.5rem; max-width:560px;}
+  form label{display:block; font-weight:700; font-size:0.85rem; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:0.4rem;}
+  form .field{margin-bottom:1.25rem;}
+  form input, form textarea, form select{
+    width:100%;
+    padding:0.85rem;
+    border:2px solid var(--ink);
+    background:transparent;
+    font-family:inherit;
+    font-size:1rem;
+    color:var(--ink);
+    max-width:620px;
+  }
+  form textarea{resize:vertical; min-height:120px;}
+
+  /* ---------- Footer ---------- */
+  .footer-mini{
+    background:var(--ink);
+    color:rgba(247,244,238,0.55);
+    text-align:center;
+    padding:2rem 1.5rem;
+    font-size:0.8rem;
+    border-top:1px solid rgba(247,244,238,0.1);
+  }
+  .footer-mini a{color:rgba(247,244,238,0.8); text-decoration:underline;}
+
+  @media (max-width:900px){
+    .wyrd-grid{grid-template-columns:1fr;}
+    .type-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .facts-list li{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="sitenav">
+  <div class="sitenav-inner">
+    <a href="index.html"><img class="nav-logo" src="assets/img/logo.png" alt="Matt Winkworth"></a>
+    <div class="nav-links">
+      <a href="index.html">For Theatres</a>
+      <a href="publishing.html">Publishing &amp; Arranging</a>
+      <a href="teaching.html" class="current">Teaching &amp; Community</a>
+      <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener">Wyrd Voices &#8599;</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ PAGE HEADER ============ -->
+<header class="page-header">
+  <div class="inner">
+    <div class="eyebrow">Teaching &amp; Community</div>
+    <h1>Lessons &amp; Music For Everyone.</h1>
+    <p class="sub">One-to-one piano and theory tuition in Northampton, alongside inclusive community music projects including Wyrd Voices, the choir I founded.</p>
+  </div>
+</header>
+
+<!-- ============ PIANO & THEORY LESSONS ============ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="strand-intro">
+      <div class="eyebrow">Piano &amp; Theory Lessons</div>
+      <h2>Learn to play.</h2>
+      <p class="sub">One-to-one piano and music theory lessons in Northampton, for children and adults &ndash; taught by a working composer and experienced music educator.</p>
+    </div>
+    <ul class="facts-list">
+      <li>Experienced piano teacher, working with pupils one-to-one in person in Northampton.</li>
+      <li>Background as a classroom music practitioner and curriculum teacher, so lessons are structured and genuinely tailored to how each pupil learns.</li>
+      <li>Music theory tuition alongside playing, so pupils understand the music they&rsquo;re performing, not just the notes.</li>
+      <li>A working composer and musical director, bringing real creative and performance experience into lessons.</li>
+      <li>Patient, encouraging teaching for complete beginners through to more advanced pupils, children and adults alike.</li>
+    </ul>
+    <div class="type-grid">
+      <div class="type-card">
+        <h3>Piano Lessons</h3>
+        <p>One-to-one piano tuition for beginners through to more advanced players, covering technique, repertoire and musicality.</p>
+      </div>
+      <div class="type-card">
+        <h3>Music Theory</h3>
+        <p>Theory tuition to build real understanding of harmony, rhythm and notation &ndash; useful on its own or alongside instrumental lessons.</p>
+      </div>
+      <div class="type-card">
+        <h3>One-to-One Tuition</h3>
+        <p>Lessons tailored entirely to the individual pupil &ndash; their goals, pace and interests, whether that&rsquo;s exam preparation, playing for fun, or composing their own music.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strand-divider"><hr></div>
+
+<!-- ============ WYRD VOICES ============ -->
+<section class="section wyrd">
+  <div class="section-inner wyrd-grid">
+    <img src="assets/img/wyrd-rehearsal.jpg" alt="Wyrd Voices choir rehearsing together" loading="lazy">
+    <div>
+      <div class="eyebrow">Community Music</div>
+      <h2>Wyrd Voices.</h2>
+      <p>I believe music and theatremaking should be for everyone. I&rsquo;m the founder and director of Wyrd Voices, an inclusive community choir in Northampton &ndash; no auditions, queer-welcoming, and open to all genders and voice types.</p>
+      <p>It&rsquo;s the clearest example of what I mean by music for everyone: a room where anyone can turn up and sing, regardless of experience.</p>
+      <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener" class="btn">Visit Wyrd Voices</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMUNITY WORK ============ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="strand-intro">
+      <div class="eyebrow">Wider Community Work</div>
+      <h2>Music, wherever it&rsquo;s needed.</h2>
+      <p class="sub">Outreach and facilitation built around inclusion, not performance polish.</p>
+    </div>
+    <ul class="facts-list">
+      <li>Community choirs and singing projects, built to welcome people with no previous musical experience.</li>
+      <li>Outreach work in care homes, bringing music and participation to residents.</li>
+      <li>Sessions in SEND schools, adapted to different needs and abilities.</li>
+      <li>Work with unhoused participants, using music as a point of connection and dignity.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="section cta-band">
+  <div class="section-inner">
+    <h2>Interested in lessons, or starting a project?</h2>
+    <p>Whether it&rsquo;s a first piano lesson or a community group thinking about a music project, I&rsquo;d love to hear from you.</p>
+    <a href="#contact" class="btn">Get in touch</a>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="section contact" id="contact">
+  <div class="section-inner">
+    <div class="eyebrow">Get In Touch</div>
+    <h2>Let&rsquo;s talk.</h2>
+    <p class="sub">Tell me a bit about what you&rsquo;re after and I&rsquo;ll get back to you.</p>
+    <form name="teaching-contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="teaching-contact">
+      <p class="hidden" style="position:absolute; left:-5000px;"><label>Don&rsquo;t fill this out: <input name="bot-field"></label></p>
+      <div class="field">
+        <label for="reason">I&rsquo;m getting in touch about</label>
+        <select id="reason" name="reason">
+          <option value="Piano/theory lessons">Piano / theory lessons</option>
+          <option value="Community project">A community project</option>
+          <option value="Other">Something else</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" required></textarea>
+      </div>
+      <button type="submit" class="btn">Send</button>
+    </form>
+  </div>
+</section>
+
+<div class="footer-mini">
+  <p>&copy; <span id="year"></span> Matt Winkworth</p>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
