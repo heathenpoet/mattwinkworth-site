@@ -706,9 +706,13 @@
     [].forEach.call($('sc-list').children,function(li,k){li.classList.toggle('on',k===i);});
   }
   function icon(){ $('sc-ico').innerHTML=playing?Q:P; $('sc-play').setAttribute('aria-label',playing?'Pause':'Play'); }
-  w.bind(SC.Widget.Events.READY,function(){
+  var tries=0;
+  function load(){
     w.getSounds(function(list){
-      sounds=list; var ol=$('sc-list');
+      var ok=list&&list.length&&list.every(function(t){return t&&t.title&&t.duration;});
+      if(!ok&&tries++<25){setTimeout(load,400);return;}
+      list=(list||[]).filter(function(t){return t&&t.title;});
+      sounds=list; var ol=$('sc-list'); ol.innerHTML='';
       list.forEach(function(t,i){
         var li=document.createElement('li'); li.tabIndex=0;
         li.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="d">'+fmt(t.duration)+'</span>';
@@ -720,7 +724,8 @@
       });
       show(0);
     });
-  });
+  }
+  w.bind(SC.Widget.Events.READY,load);
   w.bind(SC.Widget.Events.PLAY,function(){playing=true;icon();w.getCurrentSoundIndex(function(i){if(i!==cur)show(i);});});
   w.bind(SC.Widget.Events.PAUSE,function(){playing=false;icon();});
   w.bind(SC.Widget.Events.FINISH,function(){playing=false;icon();});
