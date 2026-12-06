@@ -87,6 +87,8 @@
     color:var(--paper);
     border:2px solid var(--paper);
   }
+  .about-links{display:flex; flex-wrap:wrap; gap:0.75rem; margin-top:1.75rem;}
+  .btn-sm{padding:0.7rem 1.2rem; font-size:0.8rem;}
   .btn-outline:hover{background:var(--paper); color:var(--ink);}
 
   /* ---------- Nav ---------- */
@@ -140,7 +142,7 @@
   .hero-inner{
     position:relative; z-index:2;
     max-width:1200px; margin:0 auto;
-    padding:3rem 1.5rem 3.5rem;
+    padding:3rem 1.5rem 1.75rem;
     width:100%;
   }
   .hero h1{
@@ -161,8 +163,9 @@
   }
   .hero .sub{
     color:var(--paper);
-    font-size:1.15rem;
-    max-width:560px;
+    font-size:clamp(1.3rem, 2.4vw, 1.6rem);
+    line-height:1.4;
+    max-width:700px;
     margin-top:1.5rem;
     opacity:0.92;
   }
@@ -192,6 +195,14 @@
     text-transform:uppercase;
     color:var(--red);
   }
+  .section.press{padding-top:2.25rem; padding-bottom:2.25rem;}
+  .section.listen{padding-top:2.25rem; padding-bottom:4rem;}
+  .section.work{padding-bottom:2.5rem;}
+  .section.scores{padding-top:2.25rem;}
+  .section.scores h2{margin-bottom:2.5rem;}
+  .rule-dark{border:0; border-top:1px solid rgba(247,244,238,0.25); margin:0 0 2.25rem;}
+  .rule-dark.after{margin:2.25rem 0 0;}
+  .rule-light{border:0; border-top:1px solid rgba(11,11,12,0.25); margin:2.25rem 0 0;}
   .award-badge{
     margin-top:3rem;
     padding-top:3rem;
@@ -207,10 +218,32 @@
   .award-badge p{font-size:1rem; margin-top:0.5rem;}
 
   /* ---------- Listen ---------- */
-  .listen{background:var(--ink); color:var(--paper);}
+  .listen{background:var(--ink); color:var(--paper); position:relative;}
   .listen h2{font-size:clamp(2.4rem,6vw,4rem); color:var(--paper); margin-bottom:0.5rem;}
   .listen .sub{color:var(--paper); opacity:0.75; margin-bottom:2rem; max-width:560px;}
-  .listen iframe{width:100%; border:none;}
+  .listen iframe.sc-engine{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:0;}
+  .sc-player{display:grid; grid-template-columns:minmax(0,340px) 1fr; gap:2rem; align-items:start; margin-top:1.5rem;}
+  .sc-now{position:sticky; top:5rem;}
+  .sc-art{width:100%; aspect-ratio:1/1; object-fit:cover; background:#1b1b1d; display:block; border-radius:4px;}
+  .sc-title{font-family:'Inter',sans-serif; font-weight:700; font-size:1.2rem; margin:1rem 0 0.2rem; line-height:1.3;}
+  .sc-sub{font-size:0.85rem; opacity:0.65;}
+  .sc-controls{display:flex; align-items:center; gap:1rem; margin-top:1rem;}
+  .sc-btn{width:52px; height:52px; border-radius:50%; border:0; background:var(--red); color:var(--paper); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
+  .sc-btn:hover{filter:brightness(1.12);}
+  .sc-btn svg{width:22px; height:22px; fill:currentColor;}
+  .sc-bar{flex:1; height:6px; background:rgba(247,244,238,0.2); border-radius:3px; cursor:pointer; position:relative;}
+  .sc-bar i{position:absolute; left:0; top:0; bottom:0; width:0; background:var(--red); border-radius:3px; pointer-events:none;}
+  .sc-time{font-size:0.8rem; opacity:0.65; font-variant-numeric:tabular-nums; min-width:5.2em; text-align:right;}
+  .sc-list{list-style:none; max-height:min(70vh,560px); overflow-y:auto; border-top:1px solid rgba(247,244,238,0.2); scrollbar-color:var(--red) transparent;}
+  .sc-list li{display:flex; align-items:center; gap:0.9rem; padding:0.7rem 0.4rem; border-bottom:1px solid rgba(247,244,238,0.12); cursor:pointer;}
+  .sc-list li:hover{background:rgba(247,244,238,0.06);}
+  .sc-list li.on{color:var(--red);}
+  .sc-list .n{width:1.6em; text-align:right; opacity:0.5; font-size:0.85rem; flex:none;}
+  .sc-list .t{flex:1; font-weight:600; line-height:1.3;}
+  .sc-list .d{font-size:0.85rem; opacity:0.55; font-variant-numeric:tabular-nums;}
+  .sc-credit{margin-top:1rem; font-size:0.8rem; opacity:0.6;}
+  .sc-credit a{text-decoration:underline;}
+  @media (max-width:760px){.sc-player{grid-template-columns:1fr;} .sc-now{position:static;} .sc-art{max-width:260px;}}
 
   /* ---------- Selected work gallery ---------- */
   .work h2{font-size:clamp(2.4rem,6vw,4rem); margin-bottom:0.5rem;}
@@ -241,6 +274,7 @@
     font-size:1.4rem;
     text-transform:uppercase;
   }
+  .work-caption .role{font-size:0.85rem; font-weight:700; color:var(--paper); margin-bottom:0.15rem;}
   .work-caption .yr{font-size:0.85rem; opacity:0.75; font-weight:600;}
   .photo-credit{
     margin-top:1.5rem;
@@ -255,31 +289,32 @@
   .scores .sub{color:var(--grey); margin-bottom:2.5rem; max-width:620px;}
   .resource-grid{
     display:grid;
-    grid-template-columns:repeat(3, 1fr);
-    gap:1.5rem;
+    grid-template-columns:repeat(6, 1fr);
+    gap:1rem;
   }
   .resource-card{
-    border:2px solid var(--ink);
+    border:1px solid rgba(11,11,12,0.25);
     background:#fff;
     overflow:hidden;
   }
   .resource-card img{
     width:100%;
-    height:280px;
+    height:150px;
     object-fit:contain;
     object-position:center;
     background:#eeeae0;
-    border-bottom:2px solid var(--ink);
+    border-bottom:1px solid rgba(11,11,12,0.25);
     cursor:zoom-in;
     transition:opacity 0.2s ease;
   }
   .resource-card img:hover{opacity:0.82;}
   .resource-caption{
-    padding:1rem 1.1rem 1.25rem;
-    font-size:0.92rem;
+    padding:0.6rem 0.7rem 0.75rem;
+    font-size:0.75rem;
+    line-height:1.3;
     color:var(--ink);
   }
-  .resource-caption strong{display:block; margin-bottom:0.2rem; font-size:1rem;}
+  .resource-caption strong{display:block; margin-bottom:0.15rem; font-size:0.85rem;}
 
   /* ---------- Lightbox ---------- */
   .lightbox{
@@ -370,12 +405,14 @@
   }
   form textarea{resize:vertical; min-height:120px;}
   .agent-box{
-    background:var(--ink);
-    color:var(--paper);
-    padding:2.5rem;
+    align-self:start;
+    background:rgba(11,11,12,0.04);
+    border-left:3px solid var(--red);
+    padding:1.5rem 1.75rem;
+    margin-top:1.6rem;
   }
   .agent-box h3{font-size:1.5rem; margin-bottom:1rem;}
-  .agent-box p{margin-bottom:1rem;}
+  .agent-box p{margin:0; line-height:1.55;}
   .agent-box a{color:var(--red); text-decoration:underline; font-weight:600;}
 
   /* ---------- Footer ---------- */
@@ -403,7 +440,7 @@
   /* ---------- Responsive ---------- */
   @media (max-width:1100px){
     .work-grid{grid-template-columns:repeat(2, 1fr);}
-    .resource-grid{grid-template-columns:repeat(2, 1fr);}
+    .resource-grid{grid-template-columns:repeat(3, 1fr);}
     .elsewhere-grid{grid-template-columns:repeat(2, 1fr);}
   }
   @media (max-width:900px){
@@ -415,7 +452,7 @@
   }
   @media (max-width:560px){
     .work-grid{grid-template-columns:1fr;}
-    .resource-grid{grid-template-columns:1fr;}
+    .resource-grid{grid-template-columns:repeat(2, 1fr);}
   }
 </style>
 </head>
@@ -426,8 +463,8 @@
   <div class="sitenav-inner">
     <a href="#top"><img class="nav-logo" src="assets/img/logo-icon-only.png" alt="Matt Winkworth"></a>
     <div class="nav-links">
-      <a href="#top" class="current">For Theatres</a>
-      <a href="publishing.html">Publishing &amp; Arranging</a>
+      <a href="#top" class="current">Theatremaker</a>
+      <a href="arranging.html">Engraving &amp; Arranging</a>
       <a href="teaching.html">Teaching &amp; Community</a>
       <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener">Wyrd Voices &#8599;</a>
       <a href="#contact" class="nav-cta">Contact</a>
@@ -440,14 +477,14 @@
   <div class="hero-inner">
     <h1>Matt<br>Winkworth</h1>
     <div class="tagline">Musical Storyteller &amp; Theatremaker</div>
-    <p class="sub">Composer, arranger, musical director and educator based in Northampton. Happiest when writing, or in a rehearsal room.</p>
+    <p class="sub">Composer, arranger, musical director and educator based in Northampton. Happiest when writing or in a rehearsal room.</p>
   </div>
 </header>
 
 <!-- ============ PRESS ============ -->
 <section class="section press">
   <div class="section-inner">
-    <div class="eyebrow">Press &amp; Accolades</div>
+        <hr class="rule-dark">
     <div class="press-grid">
       <div>
         <p class="press-quote">&ldquo;Crackerjack pop-rock songs&hellip; all of Winkworth&rsquo;s songs are zingy, memorable and musically complex.&rdquo;</p>
@@ -462,7 +499,7 @@
         <p class="press-source">&#9733;&#9733;&#9733;&#9733;&#9733; Adventures in Theatreland &ndash; Cinderella, 2025</p>
       </div>
       <div>
-        <p class="press-quote">&ldquo;Some spellbinding songs.&rdquo;</p>
+        <p class="press-quote">&ldquo;Spellbinding songs.&rdquo;</p>
         <p class="press-source">The Guardian &ndash; Cinderella, 2025</p>
       </div>
       <div>
@@ -478,99 +515,96 @@
       <div class="big">UK Theatre Award</div>
       <p>Best Musical Production, 2018 &ndash; The Assassination of Katie Hopkins</p>
     </div>
+    <hr class="rule-dark after">
   </div>
 </section>
-
-<!-- ============ VENUES ============ -->
-<div class="venues-strip">
-  <div class="section-inner">
-    <span class="label">I&rsquo;ve made work with</span>
-    <ul>
-      <li>Rose Theatre Kingston</li>
-      <li>Oxford Playhouse</li>
-      <li>Theatr Clwyd</li>
-      <li>Royal &amp; Derngate</li>
-    </ul>
-  </div>
-</div>
 
 <!-- ============ LISTEN ============ -->
 <section class="section listen" id="listen">
   <div class="section-inner">
-    <div class="eyebrow">Hear It</div>
-    <h2>Listen.</h2>
-    <p class="sub">A selection of theatre music &ndash; songs, arrangements and underscore from recent shows.</p>
-    <iframe height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
+    <h2>Music.</h2>
+    <div class="sc-player" id="sc-player">
+      <div class="sc-now">
+        <img class="sc-art" id="sc-art" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <div class="sc-title" id="sc-title">Loading&hellip;</div>
+        <div class="sc-sub" id="sc-sub">Matt Winkworth</div>
+        <div class="sc-controls">
+          <button class="sc-btn" id="sc-play" aria-label="Play"><svg viewBox="0 0 24 24" id="sc-ico"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="sc-bar" id="sc-bar" role="slider" aria-label="Seek"><i id="sc-fill"></i></div>
+          <div class="sc-time" id="sc-time">0:00</div>
+        </div>
+      </div>
+      <ol class="sc-list" id="sc-list"></ol>
+    </div>
+    <p class="sc-credit">Streaming from <a href="https://soundcloud.com/matt-winkworth" target="_blank" rel="noopener">SoundCloud</a></p>
+    <iframe class="sc-engine" id="sc-engine" title="SoundCloud audio" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
   </div>
 </section>
 
 <!-- ============ SELECTED WORK ============ -->
 <section class="section work" id="work">
   <div class="section-inner">
-    <div class="eyebrow">Selected Work</div>
-    <h2>On stage.</h2>
+    <h2>Selected work.</h2>
     <p class="sub">A handful of recent and favourite productions &ndash; full credits on request.</p>
     <div class="work-grid">
       <div class="work-item">
         <img src="assets/img/hero-cinderella.jpg" alt="Cast performing Cinderella with lanterns under a giant moon, 2025" loading="lazy">
-        <div class="work-caption"><div class="show">Cinderella</div><div class="yr">2025 &middot; Rose Theatre Kingston</div></div>
+        <div class="work-caption"><div class="show">Cinderella</div><div class="role">Composer, arranger &amp; MD</div><div class="yr">2025 &middot; Rose Theatre Kingston</div></div>
       </div>
       <div class="work-item">
         <img src="assets/img/work-robinhood.jpg" alt="Cast singing with acoustic guitar in Robin Hood, 2024" loading="lazy">
-        <div class="work-caption"><div class="show">Robin Hood</div><div class="yr">2024 &middot; Rose Theatre Kingston</div></div>
+        <div class="work-caption"><div class="show">Robin Hood and The Christmas Heist</div><div class="role">Composer, arranger &amp; MD</div><div class="yr">2024 &middot; Rose Theatre Kingston</div></div>
       </div>
       <div class="work-item">
         <img src="assets/img/work-lastnoel.jpg" alt="Family gathered around a Christmas dinner table in The Last Noel, 2019" loading="lazy">
-        <div class="work-caption"><div class="show">The Last Noel</div><div class="yr">2019 &middot; UK Tour</div></div>
+        <div class="work-caption"><div class="show">The Last Noel</div><div class="role">Arranger &amp; MD</div><div class="yr">2019 &middot; UK Tour</div></div>
       </div>
       <div class="work-item">
         <img src="assets/img/work-assassination.jpg" alt="Actor with a megaphone in The Assassination of Katie Hopkins" loading="lazy">
-        <div class="work-caption"><div class="show">The Assassination of Katie Hopkins</div><div class="yr">2018 &middot; Theatr Clwyd</div></div>
+        <div class="work-caption"><div class="show">The Assassination of Katie Hopkins</div><div class="role">Composer</div><div class="yr">2018 &middot; Theatr Clwyd</div></div>
       </div>
       <div class="work-item">
         <img src="assets/img/work-sole.jpg" alt="Performer seated on stage, lit by candlelight, in Sole" loading="lazy">
-        <div class="work-caption"><div class="show">Sole</div><div class="yr">2018 &middot; Old Fire Station, Oxford</div></div>
+        <div class="work-caption"><div class="show">Sole</div><div class="role">Composer &amp; MD</div><div class="yr">2018 &middot; Old Fire Station, Oxford</div></div>
       </div>
       <div class="work-item">
         <img src="assets/img/work-bureau.jpg" alt="Cast performing The Bureau of Lost Things, 2016" loading="lazy">
-        <div class="work-caption"><div class="show">The Bureau of Lost Things</div><div class="yr">2016 &middot; Theatre503 &amp; Rose Bruford</div></div>
+        <div class="work-caption"><div class="show">The Bureau of Lost Things</div><div class="role">Composer</div><div class="yr">2016 &middot; Theatre503 &amp; Rose Bruford</div></div>
       </div>
     </div>
     <p class="photo-credit">Photos: <a href="https://csillahphotography.com" target="_blank" rel="noopener">Csilla Horvath</a> (Cinderella, Robin Hood) &middot; Gabriel Michael (Sole)</p>
-    <p style="margin-top:2.5rem;"><a href="#contact" class="btn">Commissioning a new production? Let&rsquo;s talk</a></p>
+    <hr class="rule-light">
   </div>
 </section>
 
 <!-- ============ SCORE SAMPLES ============ -->
 <section class="section scores">
   <div class="section-inner">
-    <div class="eyebrow">On The Page</div>
     <h2>Score samples.</h2>
-    <p class="sub">A look at the arranging and composition behind the stage &ndash; musical theatre and choral writing alike.</p>
     <div class="resource-grid">
       <div class="resource-card">
         <img src="assets/img/score-ifshoefits.jpg" data-full="assets/img/score-ifshoefits-full.jpg" alt="Full score excerpt from If The Shoe Fits, Cinderella" loading="lazy" onclick="openLightbox(this)">
         <p class="resource-caption"><strong>If The Shoe Fits</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-wherethetimego.jpg" data-full="assets/img/score-wherethetimego-full.jpg" alt="Full score excerpt from Where Does The Time Go?, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>Where Does The Time Go?</strong><br>The Last Noel</p>
+        <img src="assets/img/score-wherethetimego.jpg" data-full="assets/img/score-wherethetimego-full.jpg" alt="Full score excerpt from Where Does The Time Go?, Cinderella" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>Where Does The Time Go?</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-witchinghour.jpg" data-full="assets/img/score-witchinghour-full.jpg" alt="Full score excerpt from The Witching Hour, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>The Witching Hour</strong><br>The Last Noel</p>
+        <img src="assets/img/score-witchinghour.jpg" data-full="assets/img/score-witchinghour-full.jpg" alt="Full score excerpt from The Witching Hour, Cinderella" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The Witching Hour</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-inthebleak.jpg" data-full="assets/img/score-inthebleak-full.jpg" alt="Full score excerpt from In The Bleak, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>In The Bleak</strong><br>The Last Noel</p>
+        <img src="assets/img/score-inthebleak.jpg" data-full="assets/img/score-inthebleak-full.jpg" alt="Full score excerpt from In The Bleak, Robin Hood and The Christmas Heist" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>In The Bleak</strong><br>Robin Hood and The Christmas Heist</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-newbroom.jpg" data-full="assets/img/score-newbroom-full.jpg" alt="Full score excerpt from The New Broom, Robin Hood" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>The New Broom</strong><br>Robin Hood</p>
+        <img src="assets/img/score-newbroom.jpg" data-full="assets/img/score-newbroom-full.jpg" alt="Full score excerpt from The New Broom, Robin Hood and The Christmas Heist" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The New Broom</strong><br>Robin Hood and The Christmas Heist</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-norose.jpg" data-full="assets/img/score-norose-full.jpg" alt="Choral arrangement of There Is No Rose Of Such Virtue" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>There Is No Rose Of Such Virtue</strong><br>Choral arrangement</p>
+        <img src="assets/img/score-norose.jpg" data-full="assets/img/score-norose-full.jpg" alt="Original carol setting of There Is No Rose Of Such Virtue" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>There Is No Rose Of Such Virtue</strong><br>Original carol setting</p>
       </div>
     </div>
   </div>
@@ -581,43 +615,14 @@
   <div class="section-inner about-grid">
     <img src="assets/img/headshot.jpg" alt="Matt Winkworth" width="1000" height="1333" loading="lazy">
     <div>
-      <div class="eyebrow">About</div>
       <h2>Hello, I&rsquo;m Matt.</h2>
-      <p>I&rsquo;m a composer, arranger, musical director and educator based in Northampton, with over fifteen years of experience in theatre and choral work. My credits include <em>Cinderella</em> at Rose Theatre Kingston, and the UK Theatre Award&ndash;winning <em>The Assassination of Katie Hopkins</em>.</p>
-      <p>Whether I&rsquo;m writing for a main-stage musical, a primary school assembly, or a brand new community choir, the throughline is the same: music should tell a story, and it should be for everyone in the room.</p>
-      <p>Outside the rehearsal room, I&rsquo;m the founder and director of <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">Wyrd Voices</a>, Northampton&rsquo;s wyrdest community choir.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PANTO / NEW WRITING BAND ============ -->
-<div class="cta-band">
-  <div class="section-inner">
-    <div>
-      <h2>Directing a panto or a Christmas show?</h2>
-      <p>I write original scores to a director&rsquo;s brief, and I musically direct them too. Early conversations are welcome &ndash; the best songs come from being in the room while the script is still moving. And if you&rsquo;re writing a new musical and looking for a composer, I&rsquo;d love to hear about it.</p>
-    </div>
-    <a href="#contact" class="btn">Let&rsquo;s talk</a>
-  </div>
-</div>
-
-<!-- ============ ALSO WORKING IN ============ -->
-<section class="section elsewhere">
-  <div class="section-inner">
-    <div class="eyebrow">Also Working In</div>
-    <h2>Publishing, teaching &amp; community, too.</h2>
-    <p class="sub">Alongside theatre, I arrange and engrave scores for publishers and ensembles, teach piano and theory one-to-one, and lead inclusive community music projects.</p>
-    <div class="elsewhere-grid">
-      <a href="publishing.html" class="elsewhere-card">
-        <h3>Publishing &amp; Arranging</h3>
-        <p>Arranging, orchestration and music engraving for theatre, ensembles and publishers.</p>
-        <span class="link-arrow">Learn more &rarr;</span>
-      </a>
-      <a href="teaching.html" class="elsewhere-card">
-        <h3>Teaching &amp; Community</h3>
-        <p>One-to-one piano and theory lessons, plus inclusive community music projects &ndash; including Wyrd Voices.</p>
-        <span class="link-arrow">Learn more &rarr;</span>
-      </a>
+      <p>I&rsquo;m a composer, arranger, musical director and educator based in Northampton with over fifteen years of experience. My credits include <em>Cinderella</em> at Rose Theatre Kingston, and the UK Theatre Award&ndash;winning <em>The Assassination of Katie Hopkins</em>.</p>
+      <p>Whether I&rsquo;m writing for an experimental musical, a family Christmas show, a primary school choir or a community project, my music is always driven by storytelling to create something both memorable and interesting.</p>
+      <p>Outside the rehearsal room I&rsquo;m the founder and director of <a href="https://wyrdvoices.co.uk" target="_blank" rel="noopener" style="text-decoration:underline; font-weight:700;">Wyrd Voices</a>, Northampton&rsquo;s alternative community choir, and have done a lot of work in schools and community settings.</p>
+      <p class="about-links">
+        <a href="arranging.html" class="btn btn-outline btn-sm">Engraving &amp; Arranging &rarr;</a>
+        <a href="teaching.html" class="btn btn-outline btn-sm">Teaching &amp; Community &rarr;</a>
+      </p>
     </div>
   </div>
 </section>
@@ -625,9 +630,8 @@
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="section-inner">
-    <div class="eyebrow">Get In Touch</div>
     <h2>Let&rsquo;s work together.</h2>
-    <p class="sub">Commissions, collaborations, or just to say hello &ndash; drop me a line.</p>
+    <p class="sub">Commissions, collaborations, or just say hello!</p>
     <div class="contact-grid">
       <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact">
@@ -647,9 +651,7 @@
         <button type="submit" class="btn">Send</button>
       </form>
       <div class="agent-box">
-        <h3>Representation</h3>
-        <p>For professional theatre enquiries, Matt is represented by his agent.</p>
-        <p><strong>Maeve Bolger</strong><br><a href="mailto:mbolger@theagency.co.uk">mbolger@theagency.co.uk</a></p>
+        <p>For professional enquiries, Matt is proud to be represented by The Agency. Please contact <strong>Maeve Bolger</strong>: <a href="mailto:mbolger@theagency.co.uk">mbolger@theagency.co.uk</a></p>
       </div>
     </div>
   </div>
@@ -665,6 +667,57 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('sc-engine'); if(!el||!window.SC) return;
+  var w=SC.Widget(el), sounds=[], cur=0, playing=false, dur=0;
+  var $=function(i){return document.getElementById(i)};
+  var P='<path d="M8 5v14l11-7z"/>', Q='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function art(u){return u?u.replace('-large','-t500x500'):'';}
+  function show(i){
+    cur=i; var t=sounds[i]; if(!t) return;
+    $('sc-title').textContent=t.title.replace(/^Matt Winkworth\s*-\s*/,'');
+    $('sc-sub').textContent=(t.user&&t.user.username)||'Matt Winkworth';
+    var a=art(t.artwork_url||(t.user&&t.user.avatar_url)); if(a) $('sc-art').src=a;
+    dur=t.duration; $('sc-time').textContent='0:00 / '+fmt(dur); $('sc-fill').style.width='0';
+    [].forEach.call($('sc-list').children,function(li,k){li.classList.toggle('on',k===i);});
+  }
+  function icon(){ $('sc-ico').innerHTML=playing?Q:P; $('sc-play').setAttribute('aria-label',playing?'Pause':'Play'); }
+  var tries=0;
+  function load(){
+    w.getSounds(function(list){
+      var ok=list&&list.length&&list.every(function(t){return t&&t.title&&t.duration;});
+      if(!ok&&tries++<25){setTimeout(load,400);return;}
+      list=(list||[]).filter(function(t){return t&&t.title;});
+      sounds=list; var ol=$('sc-list'); ol.innerHTML='';
+      list.forEach(function(t,i){
+        var li=document.createElement('li'); li.tabIndex=0;
+        li.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="d">'+fmt(t.duration)+'</span>';
+        li.querySelector('.t').textContent=t.title.replace(/^Matt Winkworth\s*-\s*/,'');
+        var go=function(){ if(i===cur&&playing){w.pause();return;} if(i!==cur){w.skip(i);} w.play(); show(i); };
+        li.addEventListener('click',go);
+        li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+        ol.appendChild(li);
+      });
+      show(0);
+    });
+  }
+  w.bind(SC.Widget.Events.READY,load);
+  w.bind(SC.Widget.Events.PLAY,function(){playing=true;icon();w.getCurrentSoundIndex(function(i){if(i!==cur)show(i);});});
+  w.bind(SC.Widget.Events.PAUSE,function(){playing=false;icon();});
+  w.bind(SC.Widget.Events.FINISH,function(){playing=false;icon();});
+  w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){
+    $('sc-fill').style.width=(e.relativePosition*100)+'%';
+    $('sc-time').textContent=fmt(e.currentPosition)+' / '+fmt(dur);
+  });
+  $('sc-play').addEventListener('click',function(){ playing?w.pause():w.play(); });
+  $('sc-bar').addEventListener('click',function(e){
+    var r=this.getBoundingClientRect(); w.seekTo(dur*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));
+  });
+})();
+</script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 

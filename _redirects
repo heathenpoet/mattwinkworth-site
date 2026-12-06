@@ -5,3 +5,7 @@
 /wyrdvoices/*    https://wyrdvoices.co.uk/       301
 /wyrdwelcome     https://wyrdvoices.co.uk/welcome.html  301
 /wyrdwelcome/*   https://wyrdvoices.co.uk/welcome.html  301
+
+# Renamed page
+/publishing.html  /arranging.html  301
+/publishing       /arranging.html  301
