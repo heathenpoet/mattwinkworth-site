@@ -211,10 +211,32 @@
   .award-badge p{font-size:1rem; margin-top:0.5rem;}
 
   /* ---------- Listen ---------- */
-  .listen{background:var(--ink); color:var(--paper);}
+  .listen{background:var(--ink); color:var(--paper); position:relative;}
   .listen h2{font-size:clamp(2.4rem,6vw,4rem); color:var(--paper); margin-bottom:0.5rem;}
   .listen .sub{color:var(--paper); opacity:0.75; margin-bottom:2rem; max-width:560px;}
-  .listen iframe{width:100%; border:none; filter:invert(1) hue-rotate(180deg); border-radius:4px;}
+  .listen iframe.sc-engine{position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:0;}
+  .sc-player{display:grid; grid-template-columns:minmax(0,340px) 1fr; gap:2rem; align-items:start; margin-top:1.5rem;}
+  .sc-now{position:sticky; top:5rem;}
+  .sc-art{width:100%; aspect-ratio:1/1; object-fit:cover; background:#1b1b1d; display:block; border-radius:4px;}
+  .sc-title{font-family:'Inter',sans-serif; font-weight:700; font-size:1.2rem; margin:1rem 0 0.2rem; line-height:1.3;}
+  .sc-sub{font-size:0.85rem; opacity:0.65;}
+  .sc-controls{display:flex; align-items:center; gap:1rem; margin-top:1rem;}
+  .sc-btn{width:52px; height:52px; border-radius:50%; border:0; background:var(--red); color:var(--paper); cursor:pointer; display:flex; align-items:center; justify-content:center; flex:none;}
+  .sc-btn:hover{filter:brightness(1.12);}
+  .sc-btn svg{width:22px; height:22px; fill:currentColor;}
+  .sc-bar{flex:1; height:6px; background:rgba(247,244,238,0.2); border-radius:3px; cursor:pointer; position:relative;}
+  .sc-bar i{position:absolute; left:0; top:0; bottom:0; width:0; background:var(--red); border-radius:3px; pointer-events:none;}
+  .sc-time{font-size:0.8rem; opacity:0.65; font-variant-numeric:tabular-nums; min-width:5.2em; text-align:right;}
+  .sc-list{list-style:none; max-height:min(70vh,560px); overflow-y:auto; border-top:1px solid rgba(247,244,238,0.2); scrollbar-color:var(--red) transparent;}
+  .sc-list li{display:flex; align-items:center; gap:0.9rem; padding:0.7rem 0.4rem; border-bottom:1px solid rgba(247,244,238,0.12); cursor:pointer;}
+  .sc-list li:hover{background:rgba(247,244,238,0.06);}
+  .sc-list li.on{color:var(--red);}
+  .sc-list .n{width:1.6em; text-align:right; opacity:0.5; font-size:0.85rem; flex:none;}
+  .sc-list .t{flex:1; font-weight:600; line-height:1.3;}
+  .sc-list .d{font-size:0.85rem; opacity:0.55; font-variant-numeric:tabular-nums;}
+  .sc-credit{margin-top:1rem; font-size:0.8rem; opacity:0.6;}
+  .sc-credit a{text-decoration:underline;}
+  @media (max-width:760px){.sc-player{grid-template-columns:1fr;} .sc-now{position:static;} .sc-art{max-width:260px;}}
 
   /* ---------- Selected work gallery ---------- */
   .work h2{font-size:clamp(2.4rem,6vw,4rem); margin-bottom:0.5rem;}
@@ -491,7 +513,21 @@
 <section class="section listen" id="listen">
   <div class="section-inner">
     <h2>Music.</h2>
-    <iframe height="300" scrolling="no" frameborder="no" allow="autoplay; encrypted-media" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
+    <div class="sc-player" id="sc-player">
+      <div class="sc-now">
+        <img class="sc-art" id="sc-art" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==">
+        <div class="sc-title" id="sc-title">Loading&hellip;</div>
+        <div class="sc-sub" id="sc-sub">Matt Winkworth</div>
+        <div class="sc-controls">
+          <button class="sc-btn" id="sc-play" aria-label="Play"><svg viewBox="0 0 24 24" id="sc-ico"><path d="M8 5v14l11-7z"/></svg></button>
+          <div class="sc-bar" id="sc-bar" role="slider" aria-label="Seek"><i id="sc-fill"></i></div>
+          <div class="sc-time" id="sc-time">0:00</div>
+        </div>
+      </div>
+      <ol class="sc-list" id="sc-list"></ol>
+    </div>
+    <p class="sc-credit">Streaming from <a href="https://soundcloud.com/matt-winkworth" target="_blank" rel="noopener">SoundCloud</a></p>
+    <iframe class="sc-engine" id="sc-engine" title="SoundCloud audio" allow="autoplay" src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%253Aplaylists%253A2180941913&color=%23D7372B&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=true&visual=false"></iframe>
   </div>
 </section>
 
@@ -652,6 +688,52 @@
   <img id="lightbox-img" src="" alt="">
 </div>
 
+<script src="https://w.soundcloud.com/player/api.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('sc-engine'); if(!el||!window.SC) return;
+  var w=SC.Widget(el), sounds=[], cur=0, playing=false, dur=0;
+  var $=function(i){return document.getElementById(i)};
+  var P='<path d="M8 5v14l11-7z"/>', Q='<path d="M6 5h4v14H6zM14 5h4v14h-4z"/>';
+  function fmt(ms){var s=Math.round(ms/1000);return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function art(u){return u?u.replace('-large','-t500x500'):'';}
+  function show(i){
+    cur=i; var t=sounds[i]; if(!t) return;
+    $('sc-title').textContent=t.title.replace(/^Matt Winkworth\s*-\s*/,'');
+    $('sc-sub').textContent=(t.user&&t.user.username)||'Matt Winkworth';
+    var a=art(t.artwork_url||(t.user&&t.user.avatar_url)); if(a) $('sc-art').src=a;
+    dur=t.duration; $('sc-time').textContent='0:00 / '+fmt(dur); $('sc-fill').style.width='0';
+    [].forEach.call($('sc-list').children,function(li,k){li.classList.toggle('on',k===i);});
+  }
+  function icon(){ $('sc-ico').innerHTML=playing?Q:P; $('sc-play').setAttribute('aria-label',playing?'Pause':'Play'); }
+  w.bind(SC.Widget.Events.READY,function(){
+    w.getSounds(function(list){
+      sounds=list; var ol=$('sc-list');
+      list.forEach(function(t,i){
+        var li=document.createElement('li'); li.tabIndex=0;
+        li.innerHTML='<span class="n">'+(i+1)+'</span><span class="t"></span><span class="d">'+fmt(t.duration)+'</span>';
+        li.querySelector('.t').textContent=t.title.replace(/^Matt Winkworth\s*-\s*/,'');
+        var go=function(){ if(i===cur&&playing){w.pause();return;} if(i!==cur){w.skip(i);} w.play(); show(i); };
+        li.addEventListener('click',go);
+        li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});
+        ol.appendChild(li);
+      });
+      show(0);
+    });
+  });
+  w.bind(SC.Widget.Events.PLAY,function(){playing=true;icon();w.getCurrentSoundIndex(function(i){if(i!==cur)show(i);});});
+  w.bind(SC.Widget.Events.PAUSE,function(){playing=false;icon();});
+  w.bind(SC.Widget.Events.FINISH,function(){playing=false;icon();});
+  w.bind(SC.Widget.Events.PLAY_PROGRESS,function(e){
+    $('sc-fill').style.width=(e.relativePosition*100)+'%';
+    $('sc-time').textContent=fmt(e.currentPosition)+' / '+fmt(dur);
+  });
+  $('sc-play').addEventListener('click',function(){ playing?w.pause():w.play(); });
+  $('sc-bar').addEventListener('click',function(e){
+    var r=this.getBoundingClientRect(); w.seekTo(dur*Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)));
+  });
+})();
+</script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
