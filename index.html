@@ -403,12 +403,14 @@
   }
   form textarea{resize:vertical; min-height:120px;}
   .agent-box{
-    background:var(--ink);
-    color:var(--paper);
-    padding:2.5rem;
+    align-self:start;
+    background:rgba(11,11,12,0.04);
+    border-left:3px solid var(--red);
+    padding:1.5rem 1.75rem;
+    margin-top:1.6rem;
   }
   .agent-box h3{font-size:1.5rem; margin-bottom:1rem;}
-  .agent-box p{margin-bottom:1rem;}
+  .agent-box p{margin:0; line-height:1.55;}
   .agent-box a{color:var(--red); text-decoration:underline; font-weight:600;}
 
   /* ---------- Footer ---------- */
@@ -622,9 +624,8 @@
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="section-inner">
-    <div class="eyebrow">Get In Touch</div>
     <h2>Let&rsquo;s work together.</h2>
-    <p class="sub">Commissions, collaborations, or just to say hello &ndash; drop me a line.</p>
+    <p class="sub">Commissions, collaborations, or just say hello!</p>
     <div class="contact-grid">
       <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <input type="hidden" name="form-name" value="contact">
@@ -644,9 +645,7 @@
         <button type="submit" class="btn">Send</button>
       </form>
       <div class="agent-box">
-        <h3>Representation</h3>
-        <p>For professional theatre enquiries, Matt is represented by his agent.</p>
-        <p><strong>Maeve Bolger</strong><br><a href="mailto:mbolger@theagency.co.uk">mbolger@theagency.co.uk</a></p>
+        <p>For professional enquiries, Matt is proud to be represented by The Agency. Please contact <strong>Maeve Bolger</strong>: <a href="mailto:mbolger@theagency.co.uk">mbolger@theagency.co.uk</a></p>
       </div>
     </div>
   </div>
