@@ -161,8 +161,9 @@
   }
   .hero .sub{
     color:var(--paper);
-    font-size:1.15rem;
-    max-width:560px;
+    font-size:clamp(1.3rem, 2.4vw, 1.6rem);
+    line-height:1.4;
+    max-width:700px;
     margin-top:1.5rem;
     opacity:0.92;
   }
@@ -192,6 +193,9 @@
     text-transform:uppercase;
     color:var(--red);
   }
+  .rule-dark{border:0; border-top:1px solid rgba(247,244,238,0.25); margin:0 0 3rem;}
+  .rule-dark.after{margin:3rem 0 0;}
+  .rule-light{border:0; border-top:1px solid rgba(11,11,12,0.25); margin:3rem 0 0;}
   .award-badge{
     margin-top:3rem;
     padding-top:3rem;
@@ -448,7 +452,8 @@
 <!-- ============ PRESS ============ -->
 <section class="section press">
   <div class="section-inner">
-        <div class="press-grid">
+        <hr class="rule-dark">
+    <div class="press-grid">
       <div>
         <p class="press-quote">&ldquo;Crackerjack pop-rock songs&hellip; all of Winkworth&rsquo;s songs are zingy, memorable and musically complex.&rdquo;</p>
         <p class="press-source">&#9733;&#9733;&#9733;&#9733;&#9733; The Stage &ndash; Cinderella, 2025</p>
@@ -478,6 +483,7 @@
       <div class="big">UK Theatre Award</div>
       <p>Best Musical Production, 2018 &ndash; The Assassination of Katie Hopkins</p>
     </div>
+    <hr class="rule-dark after">
   </div>
 </section>
 
@@ -521,40 +527,38 @@
       </div>
     </div>
     <p class="photo-credit">Photos: <a href="https://csillahphotography.com" target="_blank" rel="noopener">Csilla Horvath</a> (Cinderella, Robin Hood) &middot; Gabriel Michael (Sole)</p>
-    <p style="margin-top:2.5rem;"><a href="#contact" class="btn">Commissioning a new production? Let&rsquo;s talk</a></p>
+    <hr class="rule-light">
   </div>
 </section>
 
 <!-- ============ SCORE SAMPLES ============ -->
 <section class="section scores">
   <div class="section-inner">
-    <div class="eyebrow">On The Page</div>
     <h2>Score samples.</h2>
-    <p class="sub">A look at the arranging and composition behind the stage &ndash; musical theatre and choral writing alike.</p>
     <div class="resource-grid">
       <div class="resource-card">
         <img src="assets/img/score-ifshoefits.jpg" data-full="assets/img/score-ifshoefits-full.jpg" alt="Full score excerpt from If The Shoe Fits, Cinderella" loading="lazy" onclick="openLightbox(this)">
         <p class="resource-caption"><strong>If The Shoe Fits</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-wherethetimego.jpg" data-full="assets/img/score-wherethetimego-full.jpg" alt="Full score excerpt from Where Does The Time Go?, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>Where Does The Time Go?</strong><br>The Last Noel</p>
+        <img src="assets/img/score-wherethetimego.jpg" data-full="assets/img/score-wherethetimego-full.jpg" alt="Full score excerpt from Where Does The Time Go?, Cinderella" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>Where Does The Time Go?</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-witchinghour.jpg" data-full="assets/img/score-witchinghour-full.jpg" alt="Full score excerpt from The Witching Hour, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>The Witching Hour</strong><br>The Last Noel</p>
+        <img src="assets/img/score-witchinghour.jpg" data-full="assets/img/score-witchinghour-full.jpg" alt="Full score excerpt from The Witching Hour, Cinderella" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The Witching Hour</strong><br>Cinderella</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-inthebleak.jpg" data-full="assets/img/score-inthebleak-full.jpg" alt="Full score excerpt from In The Bleak, The Last Noel" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>In The Bleak</strong><br>The Last Noel</p>
+        <img src="assets/img/score-inthebleak.jpg" data-full="assets/img/score-inthebleak-full.jpg" alt="Full score excerpt from In The Bleak, Robin Hood and The Christmas Heist" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>In The Bleak</strong><br>Robin Hood and The Christmas Heist</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-newbroom.jpg" data-full="assets/img/score-newbroom-full.jpg" alt="Full score excerpt from The New Broom, Robin Hood" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>The New Broom</strong><br>Robin Hood</p>
+        <img src="assets/img/score-newbroom.jpg" data-full="assets/img/score-newbroom-full.jpg" alt="Full score excerpt from The New Broom, Robin Hood and The Christmas Heist" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>The New Broom</strong><br>Robin Hood and The Christmas Heist</p>
       </div>
       <div class="resource-card">
-        <img src="assets/img/score-norose.jpg" data-full="assets/img/score-norose-full.jpg" alt="Choral arrangement of There Is No Rose Of Such Virtue" loading="lazy" onclick="openLightbox(this)">
-        <p class="resource-caption"><strong>There Is No Rose Of Such Virtue</strong><br>Choral arrangement</p>
+        <img src="assets/img/score-norose.jpg" data-full="assets/img/score-norose-full.jpg" alt="Original carol setting of There Is No Rose Of Such Virtue" loading="lazy" onclick="openLightbox(this)">
+        <p class="resource-caption"><strong>There Is No Rose Of Such Virtue</strong><br>Original carol setting</p>
       </div>
     </div>
   </div>
@@ -565,7 +569,6 @@
   <div class="section-inner about-grid">
     <img src="assets/img/headshot.jpg" alt="Matt Winkworth" width="1000" height="1333" loading="lazy">
     <div>
-      <div class="eyebrow">About</div>
       <h2>Hello, I&rsquo;m Matt.</h2>
       <p>I&rsquo;m a composer, arranger, musical director and educator based in Northampton, with over fifteen years of experience in theatre and choral work. My credits include <em>Cinderella</em> at Rose Theatre Kingston, and the UK Theatre Award&ndash;winning <em>The Assassination of Katie Hopkins</em>.</p>
       <p>Whether I&rsquo;m writing for a main-stage musical, a primary school assembly, or a brand new community choir, the throughline is the same: music should tell a story, and it should be for everyone in the room.</p>
