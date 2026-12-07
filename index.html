@@ -124,6 +124,19 @@
     padding:0.5rem 1.1rem;
   }
   .nav-links a.nav-cta:hover{background:transparent; border-color:var(--red); color:var(--red);}
+  .nav-toggle{display:none; background:none; border:0; padding:0.4rem; cursor:pointer; color:var(--paper);}
+  .nav-toggle span{display:block; width:24px; height:2px; background:currentColor; margin:5px 0; transition:transform .2s ease, opacity .2s ease;}
+  @media (max-width:860px){
+    .sitenav{padding:0.6rem 1.25rem;}
+    .nav-logo{height:30px;}
+    .nav-toggle{display:block;}
+    .nav-links{display:none; width:100%; flex-direction:column; align-items:flex-start; gap:1.1rem; padding:1rem 0 0.75rem;}
+    .sitenav.open .nav-links{display:flex;}
+    .nav-links a{font-size:1rem;}
+    .sitenav.open .nav-toggle span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .sitenav.open .nav-toggle span:nth-child(2){opacity:0;}
+    .sitenav.open .nav-toggle span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  }
 
 
   /* ---------- Hero ---------- */
@@ -200,6 +213,7 @@
   .section.work{padding-top:3.5rem; padding-bottom:4rem;}
   .section.scores{padding-top:2.25rem;}
   .section.scores h2{margin-bottom:2.5rem;}
+  .press-hint{display:none; font-size:0.75rem; letter-spacing:0.12em; text-transform:uppercase; opacity:0.55; margin-top:0.6rem;}
   .rule-dark{border:0; border-top:1px solid rgba(247,244,238,0.25); margin:0 0 2.25rem;}
   .rule-dark.after{margin:2.25rem 0 0;}
   .rule-light{border:0; border-top:1px solid rgba(11,11,12,0.25); margin:2.25rem 0 0;}
@@ -443,7 +457,11 @@
     .elsewhere-grid{grid-template-columns:repeat(2, 1fr);}
   }
   @media (max-width:900px){
-    .press-grid{grid-template-columns:1fr;}
+    .press-grid{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; gap:1.25rem; padding-bottom:0.75rem; margin-right:-1.5rem; padding-right:1.5rem; scrollbar-width:none;}
+    .press-grid::-webkit-scrollbar{display:none;}
+    .press-grid > div{flex:0 0 82%; scroll-snap-align:start;}
+    .press-quote{font-size:1.2rem;}
+    .press-hint{display:block;}
     .about-grid{grid-template-columns:1fr;}
     .about img{max-width:220px;}
     .elsewhere-grid{grid-template-columns:1fr;}
@@ -461,6 +479,7 @@
 <nav class="sitenav">
   <div class="sitenav-inner">
     <a href="#top"><img class="nav-logo" src="assets/img/logo-icon-only.png" alt="Matt Winkworth"></a>
+<button class="nav-toggle" aria-label="Menu" aria-expanded="false" onclick="var n=this.closest('.sitenav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><span></span><span></span><span></span></button>
     <div class="nav-links">
       <a href="#top" class="current">Theatremaker</a>
       <a href="arranging.html">Engraving &amp; Arranging</a>
@@ -510,6 +529,7 @@
         <p class="press-source">The Guardian &ndash; The Last Noel, 2019</p>
       </div>
     </div>
+    <p class="press-hint">Swipe for more &rarr;</p>
     <div class="award-badge">
       <div class="big">UK Theatre Award</div>
       <p>Best Musical Production, 2018 &ndash; The Assassination of Katie Hopkins</p>
@@ -734,5 +754,6 @@ document.addEventListener('keydown', function(e){
   if(e.key === 'Escape') closeLightbox();
 });
 </script>
+<script>document.querySelectorAll('.nav-links a').forEach(function(a){a.addEventListener('click',function(){var n=document.querySelector('.sitenav');n.classList.remove('open');n.querySelector('.nav-toggle').setAttribute('aria-expanded','false');});});</script>
 </body>
 </html>
